@@ -7,8 +7,8 @@ body:before{content:'';display:block;height:8px;background:linear-gradient(90deg
 main{margin:auto;max-width:1030px;padding:0 4% 40px}
 header,.row,.line{display:flex;align-items:center;gap:8px;justify-content:space-between}
 header{padding:24px 0}strong{font-size:clamp(21px,4vw,32px)}strong:before{content:'✿ ';color:#df6598}
-button,select,input,textarea{font:inherit;color:inherit;max-width:100%;padding:9px 13px;background:white;border:1px solid #d9c9db;border-radius:15px}
-button,.upload{cursor:pointer}button:hover{background:#fbe4f2}button.on{background:#60386c;color:white}
+button,.upload,select,input,textarea{font:inherit;color:inherit;max-width:100%;padding:9px 13px;background:white;border:1px solid #d9c9db;border-radius:15px}
+button,.upload{cursor:pointer}button:hover,.upload:hover{background:#fbe4f2}button.on{background:#60386c;color:white}
 button:focus-visible{outline:3px solid #db6196}
 .tabs button{flex:1;padding:10px 1px}.tabs button:not(.on){background:#fff1f8}
 .month{margin:18px 0;font-size:23px}.month button{background:#ffeea8;padding:1px 18px;font:30px Quicksand}
@@ -22,5 +22,5 @@ textarea,#hrs,select{width:100%}textarea{height:160px}
 .story .fontRow{display:grid;grid-template-columns:105px 1fr;align-items:center;font-size:15px}
 .story .upload input[hidden]{display:none}
 .story .line{flex-wrap:wrap}
-.story .tools .upload{margin:4px 0}
-@media(max-width:680px){body{font-size:15px}main{padding:0 12px 30px}.cal{gap:3px}.cal button{font-size:11px;border-radius:11px}button{padding:9px}.story>div:last-child{width:100%}header{padding:15px 0}.story fieldset{min-width:0}}
+.story .upload{display:inline-flex;align-items:center;white-space:nowrap}
+@media(max-width:680px){body{font-size:15px}main{padding:0 12px 30px}.cal{gap:3px}.cal button{font-size:11px;border-radius:11px}button,.upload{padding:9px}.story>div:last-child{width:100%}header{padding:15px 0}.story fieldset{min-width:0}}
