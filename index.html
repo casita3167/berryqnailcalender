@@ -2,6 +2,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="flower.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600;700&amp;display=swap">
 <link rel=stylesheet href="app.css"><body class=c><main id="app"></main>
 <script>
 const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -15,4 +16,4 @@ function auDate(date){return date.toLocaleDateString('en-AU',{weekday:'short'}).
 let t=2
 function language(){}
 const btn=(label,js,on=false)=>`<button class="${on?'on':''}" onclick="${js}">${label}</button>`
-</script><script src="font-loader.js"></script><script src="layers.js"></script><script src="calendar.js"></script></body></html>
+</script><script src="layers.js"></script><script src="calendar.js"></script></body></html>
