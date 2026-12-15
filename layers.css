@@ -1,0 +1,17 @@
+.stage{position:relative;max-width:100%;width:min(100%,41vh);margin:auto}
+.stage #pic{width:100%;max-width:none;touch-action:none;cursor:grab;border:none}
+.stage #pic:active{cursor:grabbing}
+#selection{position:absolute;pointer-events:none;border:2px solid #216bea;outline:1px solid white}
+.story>div:first-child{position:sticky;top:8px;align-self:start}
+.story>div{min-width:0}
+.tools{padding:14px;background:#ffffffbb;border:1px solid #99897944;border-radius:18px}
+.tools .choices{margin:6px 0}
+.tools .upload{padding:10px 12px;font-size:14px;cursor:pointer;background:var(--accent);color:white;border-radius:var(--r);margin:0}
+.tools .upload input{display:none}
+.tools select{margin:10px 0}
+.story #inspector label{margin:6px 0;display:grid;grid-template-columns:65px 1fr;align-items:center}
+.story #inspector input{min-width:0;padding:5px;accent-color:var(--accent)}
+.story input[type=color]{height:36px}
+#download a{margin-bottom:5px}
+@media(max-width:680px){.story>div:first-child{position:static;align-self:center;width:100%}.stage{width:min(100%,39vh)}.story{gap:6px}}
+.markers{padding:12px 0;border-top:1px solid #99897944;margin-top:12px}.markers button{padding:8px 10px;font-size:14px}.markers .choices{margin-bottom:12px}

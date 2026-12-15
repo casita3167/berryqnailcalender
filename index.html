@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>空檔月曆</title>
+<link rel=stylesheet href="app.css"><body class=c><main id="app"></main>
+<script>
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function auTime(n){
+ const h=Math.floor(n/60)
+ return (h%12||12)+':'+String(n%60).padStart(2,'0')+(h<12?' AM':' PM')
+}
+function slotTime(value){const [h,m]=value.split(':').map(Number);return auTime(h*60+m)}
+function auDate(date){return date.toLocaleDateString('en-AU',{weekday:'short'}).toUpperCase()+' '+date.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
+
+let t=2
+function language(){}
+const btn=(label,js,on=false)=>`<button class="${on?'on':''}" onclick="${js}">${label}</button>`
+</script><script src="font-loader.js"></script><script src="layers.js"></script><script src="calendar.js"></script></body></html>

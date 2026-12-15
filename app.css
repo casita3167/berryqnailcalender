@@ -1,0 +1,26 @@
+
+@font-face{font-family:"Cherry Bomb One";src:url(fonts/cherry.ttf)}
+@font-face{font-family:Quicksand;src:url(fonts/quicksand.ttf);font-weight:300 700}
+*{box-sizing:border-box}
+body{--accent:#60386c;--r:18px;margin:0;color:#452953;background:radial-gradient(#e8cdda88 1px,transparent 1px) 0 0/18px 18px,#fffaf4;font:17px/1.5 Xiaolai,sans-serif}
+body:before{content:'';display:block;height:8px;background:linear-gradient(90deg,#ffa8ce,#ffe895,#a7edd6,#a1dfff,#d6bcff)}
+main{margin:auto;max-width:1030px;padding:0 4% 40px}
+header,.row,.line{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{padding:24px 0}strong{font-size:clamp(21px,4vw,32px)}strong:before{content:'✿ ';color:#df6598}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;padding:9px 13px;background:white;border:1px solid #d9c9db;border-radius:15px}
+button,.upload{cursor:pointer}button:hover{background:#fbe4f2}button.on{background:#60386c;color:white}
+button:focus-visible{outline:3px solid #db6196}
+.tabs button{flex:1;padding:10px 1px}.tabs button:not(.on){background:#fff1f8}
+.month{margin:18px 0;font-size:23px}.month button{background:#ffeea8;padding:1px 18px;font:30px Quicksand}
+.hint,small{font-size:14px;color:#644d69}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cal>b{background:#cceaff;border-radius:14px;margin-bottom:3px}.cal>b:nth-child(2n){background:#ffdbed}.cal>b:nth-child(3n){background:#ffefb2}
+.cal button{min-height:55px;padding:4px 0;font:600 13px/1.3 Quicksand,sans-serif}.cal button b{font-size:17px}
+h2{font-size:20px;margin:20px 0 8px}.choices{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+textarea,#hrs,select{width:100%}textarea{height:160px}
+.story>div:last-child{background:#fffc;padding:13px;border-radius:20px}
+.story .fontRow{display:grid;grid-template-columns:105px 1fr;align-items:center;font-size:15px}
+.story .upload input[hidden]{display:none}
+.story .line{flex-wrap:wrap}
+.story .tools .upload{margin:4px 0}
+@media(max-width:680px){body{font-size:15px}main{padding:0 12px 30px}.cal{gap:3px}.cal button{font-size:11px;border-radius:11px}button{padding:9px}.story>div:last-child{width:100%}header{padding:15px 0}.story fieldset{min-width:0}}
