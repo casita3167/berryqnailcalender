@@ -1,10 +1,49 @@
+let batch=null
+function selectDay(i){
+ if(batch){if(batch.ids.has(i))batch.ids.delete(i);else batch.ids.add(i)}
+ else date=i
+ calendar()
+}
+function groupDays(w){
+ const ids=Array.from({length:count()},(_,i)=>i+1).filter(i=>weekday(i)===w)
+ const remove=ids.every(i=>batch.ids.has(i))
+ for(const i of ids)remove?batch.ids.delete(i):batch.ids.add(i)
+ calendar()
+}
+function applyBatch(){
+ if(!batch.ids.size||!batch.value.length)return
+ if([...batch.ids].some(i=>days[i]?.length)&&!confirm('此操作將覆蓋已選日期的時段或公休，確定套用？'))return
+ for(const i of batch.ids)days[i]=structuredClone(batch.value)
+ date=Math.min(...batch.ids);batch=null;calendar()
+}
+function batchPanel(){
+ const v=batch.value
+ return `<section class="batch"><div class="line"><b>已選 ${batch.ids.size} 天</b>${btn('取消','batch=null;calendar()')}</div>
+ <div class="choices">${[...week].map((w,i)=>btn('週'+w,'groupDays('+i+')')).join('')}</div>
+ <small>點日期或星期選取多天，再選擇要套用的時段或狀態。</small>
+ <div class="choices">${hours.map(h=>btn(h,"toggle('"+h+"')",v.includes(h))).join('')}</div>
+ <div class="choices">${btn('全部時段','setDay([...hours])')+btn('公休',"setDay('休')",v==='休')+btn('約滿',"setDay('滿')",v==='滿')}</div>
+ <button class="on" ${batch.ids.size&&v.length?'':'disabled'} onclick="applyBatch()">套用至 ${batch.ids.size} 天</button></section>`
+}
+async function copySlots(button){
+ const rows=Object.entries(days).filter(([i,v])=>Array.isArray(v)&&v.length)
+ if(!rows.length){button.textContent='尚無可約時段';return}
+ const message=[settings.brand,month.toLocaleDateString('en-AU',{month:'long',year:'numeric'})+' availability','',...rows.map(([i,v])=>auDate(new Date(month.getFullYear(),num()-1,+i))+'  '+v.map(slotTime).join(' · ')),'',settings.contact,settings.handle].join('\n').trim()
+ try{await navigator.clipboard.writeText(message);button.textContent='已複製 '+rows.length+' 天空檔'}
+ catch{const area=document.createElement('textarea');area.readOnly=true;area.value=message;button.after(area);area.select();button.textContent='請手動複製下方文字'}
+}
+function today(){
+ const now=new Date()
+ shift((now.getFullYear()-month.getFullYear())*12+now.getMonth()-month.getMonth())
+ date=now.getDate();calendar()
+}
 let month=new Date(),date=1,tab=1,days={},off=[],hours=['10:00','12:00','14:00','16:00','18:00','20:00'],draft='',rest=true
 month.setDate(1);month.setHours(0,0,0,0)
 const week='一二三四五六日',num=()=>month.getMonth()+1,count=()=>new Date(month.getFullYear(),num(),0).getDate(),weekday=i=>(((month.getDay()+6)%7)+i-1)%7
-function setDay(v){days[date]=v;calendar()}
-function toggle(h){let a=Array.isArray(days[date])?days[date]:[];setDay(a.includes(h)?a.filter(x=>x!=h):[...a,h].sort())}
+function setDay(v){if(batch){batch.value=v;calendar();return}days[date]=v;calendar()}
+function toggle(h){let value=batch?batch.value:days[date],a=Array.isArray(value)?value:[];setDay(a.includes(h)?a.filter(x=>x!=h):[...a,h].sort())}
 function fill(){for(let i=1;i<=count();i++)if(days[i]===undefined)days[i]=off.includes(weekday(i))?'休':[...hours];calendar()}
-function shift(n){saveLayout();month.setMonth(month.getMonth()+n);restoreLayout(true);date=1;calendar()}
+function shift(n){batch=null;saveLayout();month.setMonth(month.getMonth()+n);restoreLayout(true);date=1;calendar()}
 const cache={[+month]:days}
 function parseText(){
 let rows=[...draft.replaceAll('：',':').matchAll(/(\d{1,2})[\/月](\d{1,2})日?([\s\S]*?)(?=\d{1,2}[\/月]\d{1,2}日?|$)/g)]
@@ -19,17 +58,19 @@ data[+dd]=line.includes('休')?'休':line.includes('滿')?'滿':[...new Set(a)].
 shift(m-num());Object.assign(days,data);if(rest)for(let i=1;i<=count();i++)if(!data[i])days[i]='休'
 date=+rows[0][2];tab=1;calendar()
 }
-function calendar(){saveLayout();if(tab!==2)example=false;language(true);
+function calendar(){if(tab!==1)batch=null;saveLayout();if(tab!==2)example=false;language(true);
 document.body.className='c'
 
 let a=days[date],arr=Array.isArray(a)?a:[],listing=Object.keys(days).filter(i=>days[i].length).map(i=>auDate(new Date(month.getFullYear(),num()-1,i))+'  '+(Array.isArray(days[i])?days[i].map(slotTime).join(', '):days[i]==='休'?'Closed':'Full')).join('\n')
 app.innerHTML=`<header><strong>空檔月曆</strong>${btn(tab===2?'編輯空檔':'預覽與下載','example=false;tab='+(tab===2?1:2)+';calendar()',true)}</header><div class="row tabs">${[0,1,3,2].map(i=>btn(['空檔文字','月曆內容','設計畫布','風格範本'][i],'tab='+i+';calendar()',tab==i)).join('')}</div>
 <div class="month row">${btn('‹','shift(-1)')}<b>${month.getFullYear()} 年 ${num()} 月</b>${btn('›','shift(1)')}</div>
-${tab===0?`<h2>貼上空檔文字（月／日）</h2><textarea id="paste" placeholder="1/24（日）16:00、18:00&#10;1/27（三）10:00、12:00" oninput="draft=this.value"></textarea><label><input type=checkbox ${rest?'checked':''} onchange="rest=this.checked">沒列到的日期設為「休」</label> ${btn('套用到月曆','parseText()')}<h2>目前空檔（英文分享版）</h2><textarea readonly>${listing}</textarea>`:tab===3?gallery():tab===2?`${storyPanel()}`:`
-<p class="hint">點選日期，再選下方時段或公休。完成後按「預覽與下載」製作英文限動圖。</p><div class="cal">${[...week].map(x=>'<b>'+x+'</b>').join('')}${'<span></span>'.repeat(((month.getDay()+6)%7))}${Array.from({length:count()},(_,j)=>{let i=j+1,v=days[i];return btn('<b>'+i+'</b><br>'+(Array.isArray(v)?v.join('<br>'):v||''),'date='+i+';calendar()',i===date)}).join('')}</div>
-<h2>${num()}/${date}（${week[weekday(date)]}）</h2>
+${tab===0?`<h2>貼上空檔文字（月／日）</h2><textarea id="paste" placeholder="1/24（日）16:00、18:00&#10;1/27（三）10:00、12:00" oninput="draft=this.value"></textarea><label><input type=checkbox ${rest?'checked':''} onchange="rest=this.checked">沒列到的日期設為「休」</label> ${btn('套用到月曆','parseText()')}<h2>目前空檔（英文分享版）</h2>${btn("複製英文空檔","copySlots(this)")}<textarea readonly>${listing}</textarea>`:tab===3?gallery():tab===2?`${storyPanel()}`:`
+<div class="quick">${btn('今天','today()')+btn(batch?'結束多選':'批次選取','batch=batch?null:{ids:new Set(),value:[]};calendar()',!!batch)+btn('複製英文空檔','copySlots(this)')}</div>
+<p class="hint">${batch?'可點選多個日期，或在下方一次選取相同星期。':'點日期設定時段。複製英文空檔時會自動略過公休和約滿日。'}</p><div class="cal">${[...week].map(x=>'<b>'+x+'</b>').join('')}${'<span></span>'.repeat(((month.getDay()+6)%7))}${Array.from({length:count()},(_,j)=>{let i=j+1,v=days[i];return btn('<b>'+i+'</b><br>'+(Array.isArray(v)?v.join('<br>'):v||''),'selectDay('+i+')',batch?batch.ids.has(i):i===date)}).join('')}</div>
+${batch?batchPanel():`<h2>${num()}/${date}（${week[weekday(date)]}）</h2>
 <div class="choices">${[...new Set([...hours,...arr])].sort().map(h=>btn(h,"toggle('"+h+"')",arr.includes(h))).join('')}</div>
 <div class="choices">${btn('全部時段','setDay([...hours])')+btn('約滿',"setDay('滿')",a==='滿')+btn('休',"setDay('休')",a==='休')+btn('空白','setDay([])')+btn('未設定 → 全部時段','fill()')+btn('清空本月',"if(confirm('清空本月空檔？')){cache[+month]=days={};calendar()}")}</div>
+`}
 <h2>常用時段 · 固定公休</h2><input id="hrs" value="${hours.join(', ')}" onchange="updateHours(this)"><div class="choices">${[...week].map((x,j)=>btn('週'+x,'off=off.includes('+j+')?off.filter(x=>x!=='+j+'):[...off,'+j+'];calendar()',off.includes(j))).join('')}</div><small>固定公休會套用到「未設定 → 全部時段」。已手動編輯的日期會保留。</small>`}
 <p><small>設計、素材和字型只儲存在這部裝置的目前瀏覽器。清除網站資料後會移除，請保留原始檔。</small></p>`
 if(!tab)document.getElementById('paste').value=draft
