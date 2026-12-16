@@ -32,7 +32,7 @@ function restoreLayout(useLast=false){
  design=template.design;settings=template.settings;enabled=template.enabled;t=2
  }else if(useLast){
  for(const key of Object.keys(design.layers)){
- if(/^(日期|休息|時段|頁碼)/.test(key))delete design.layers[key]
+ if(/^(日期|休息|時段|頁碼|清單)/.test(key))delete design.layers[key]
  else if(['月份','年份'].includes(key))delete design.layers[key].text
  }
  }else{
@@ -52,7 +52,7 @@ function remember(){undoStack.push(JSON.stringify(layoutData()));if(undoStack.le
 function undoEdit(){if(!undoStack.length)return;const back=JSON.parse(undoStack.pop());design=back.design;settings=back.settings;enabled=back.enabled;t=2;photo=assets[design.photo]||null;selected='';calendar()}
 function templateSave(){
  const copy=structuredClone(layoutData())
- for(const key of Object.keys(copy.design.layers))if(/^(日期|休息|時段|頁碼)/.test(key))delete copy.design.layers[key]
+ for(const key of Object.keys(copy.design.layers))if(/^(日期|休息|時段|頁碼|清單)/.test(key))delete copy.design.layers[key]
  else if(['月份','年份'].includes(key))delete copy.design.layers[key].text
  localStorage.setItem('macaron-template',JSON.stringify(copy))
  alert('已設為新月份的範本。每月的日期、時段及頁碼會自動更新。')
