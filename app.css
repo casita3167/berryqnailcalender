@@ -73,3 +73,9 @@ main{max-width:1160px}
 @media(min-width:681px){.story>div:first-child{position:sticky;top:12px;align-self:start;max-height:98vh;overflow:auto}.stage{max-width:44vh}}
 @media(max-width:850px){.looks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:680px){.story .stage{width:min(100%,30vh)}.tabs{gap:4px}.tabs button{font-size:clamp(13px,3.6vw,15px)}.looks article{padding:8px}.filters button{padding:6px 10px}.looks .line{font-size:14px}.layoutBar{padding:7px}.layoutBar .choices button{padding:0 2px;font-size:14px}}
+
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button,.batch button{font-size:15px;min-height:44px}
+.batch{margin:16px 0;padding:16px;border:1px solid #e4c9dc;background:#fff5fb;border-radius:18px}
+.batch button:disabled{opacity:.45;cursor:default}
+@media(max-width:420px){.quick{gap:5px}.quick button{font-size:14px;padding:7px}}
